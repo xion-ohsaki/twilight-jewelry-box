@@ -798,6 +798,9 @@
         box-shadow: 0 0 6px color-mix(in srgb, var(--gold) 55%, transparent);
       }
       .chars-lead { margin: 0 0 13px; font-size: 13px; color: var(--ink-soft); }
+      .chars-hero { margin: 0 0 12px; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+      .chars-hero img { display: block; width: 100%; height: auto; }
+      .char-img { display: block; width: 100%; height: auto; background: #fff; }
       .chars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
       .char-card {
         background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px;
@@ -1092,6 +1095,7 @@
           <h2 id="h-chars">この店の三人</h2>
           <p class="chars-lead">黄昏の宝石箱のお話に登場する、店の三人の紹介。はじめての方は、気になる人のお話から読みはじめるのもおすすめ</p>
         </div>
+        <figure class="chars-hero"><img src="assets/char-trio.jpg" alt="Cafe &amp; Bar Jewel Requiemの三人（リオ、ユナ、シオン）" loading="lazy" /></figure>
         <div class="chars-grid" id="chars-grid"></div>
       </section>
       <section class="filter-group" aria-labelledby="h-series">
@@ -2828,6 +2832,7 @@
             var n = charCounts.get(p.name) || 0;
             return '<article class="char-card">'
               + '<div class="char-band cb-' + p.slug + '" aria-hidden="true"><span class="cb-gem"></span><span class="cb-role">' + esc(p.role) + "</span></div>"
+              + '<img class="char-img" src="assets/char-' + p.slug + '.jpg" alt="' + esc(p.name) + 'のイラスト" loading="lazy" />'
               + '<div class="char-body">'
               + '<h3 class="char-name">' + esc(p.name) + '<span class="char-romaji">' + esc(p.romaji) + "</span></h3>"
               + '<p class="char-catch cc-' + p.slug + '">' + esc(p.catch) + "</p>"
